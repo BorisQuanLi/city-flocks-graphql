@@ -1,6 +1,7 @@
 package com.cityflocks
 
 import com.cityflocks.graphql.RootQuery
+import com.cityflocks.service.SeederService
 import com.expediagroup.graphql.server.ktor.GraphQL
 import io.ktor.server.application.*
 import io.ktor.server.engine.*
@@ -8,8 +9,16 @@ import io.ktor.server.netty.*
 import io.ktor.server.plugins.callloging.*
 import io.ktor.server.routing.*
 import io.ktor.server.response.*
+import kotlinx.coroutines.runBlocking
 
 fun main() {
+    // Optional: Run seeder if a flag is passed or based on environment
+    if (System.getProperty("seed") == "true") {
+        runBlocking {
+            SeederService.seed()
+        }
+    }
+
     embeddedServer(Netty, port = 8080, host = "0.0.0.0", module = Application::module)
         .start(wait = true)
 }
@@ -29,12 +38,9 @@ fun Application.module() {
             call.respondText("City Flocks Kotlin Server is running!")
         }
         
-        post("/graphql") {
-            // The GraphQL plugin handles the POST /graphql endpoint automatically
-        }
-        
-        get("/sdl") {
-             // Optional: endpoint to view SDL
+        get("/seed") {
+            SeederService.seed()
+            call.respondText("Database seeded successfully!")
         }
     }
 }
