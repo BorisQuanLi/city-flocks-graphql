@@ -6,3 +6,5 @@ secrets.js
 npm-debug.log
 yarn-error.log
 firestore-debug.log
+.gradle/
+kotlin_app/build/
