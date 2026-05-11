@@ -59,3 +59,11 @@ Transition from local development to a self-contained GCP-ready image.
 
 ---
 *Generated on: 2026-05-10*
+
+## Phase 6: Apollo Kotlin Galaxy (Production Simulation)
+Enhance the Kotlin agent with production-grade GraphQL tooling.
+
+- [ ] **Type-Safe Models**: Use Apollo Kotlin code generation to create models from the GraphQL schema.
+- [ ] **Normalized Cache**: Implement the Apollo Normalized Cache for offline-first agent capabilities.
+- [ ] **Multi-platform Capability**: Explore Kotlin Multiplatform (KMP) to share logic between the Kotlin agent and a future mobile app.
+- [ ] **Testing with Apollo**: Use `ApolloTestNetworkTransport` for robust unit testing of the agent's API consumption.

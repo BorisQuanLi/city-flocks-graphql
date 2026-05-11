@@ -1,5 +1,6 @@
 package com.cityflocks
 
+import com.cityflocks.graphql.RootMutation
 import com.cityflocks.graphql.RootQuery
 import com.cityflocks.service.SeederService
 import com.expediagroup.graphql.server.ktor.GraphQL
@@ -12,7 +13,6 @@ import io.ktor.server.response.*
 import kotlinx.coroutines.runBlocking
 
 fun main() {
-    // Optional: Run seeder if a flag is passed or based on environment
     if (System.getProperty("seed") == "true") {
         runBlocking {
             SeederService.seed()
@@ -30,6 +30,7 @@ fun Application.module() {
         schema {
             packages = listOf("com.cityflocks.graphql")
             queries = listOf(RootQuery())
+            mutations = listOf(RootMutation())
         }
     }
     
